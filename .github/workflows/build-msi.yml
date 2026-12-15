@@ -21,7 +21,7 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build app (Release)
-        run: msbuild Source\Monitorian\Monitorian.csproj /restore /p:Configuration=Release /p:Platform="Any CPU" /m /verbosity:minimal
+        run: msbuild Source\Monitorian\Monitorian.csproj /restore /p:Configuration=Release /p:Platform=AnyCPU /m /verbosity:minimal
 
       - name: Build MSI
         run: dotnet build Source\Installer\Installer.wixproj -c Release -p:Platform=x86
