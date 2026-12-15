@@ -32,7 +32,7 @@ A modernized, community fork of Monitorian: Win11-style rounded panel, redesigne
 | 文件 | 说明 |
 |---|---|
 | `Monitorian-glow-4.16.17-glow.2.msi` | Windows Installer 包，999,424 字节；x86 包体 + AnyCPU 程序（64 位系统上以 64 位进程运行） |
-| SHA-256 | `e3cea180deb730ae69667418f69294fe98034a0f94c61eaedcd57c5077f85058` |
+| SHA-256 | `31fe9f27ff7e77b24b3b01b87ba864f8c5fe7060bb291aea4bece5561328fc0c` |
 
 - **未签名**：没有代码签名证书，首次运行会有 SmartScreen 提示，需要"仍要运行"。
 - 安装位置：`%ProgramFiles%\Monitorian-glow\`，开始菜单快捷方式同名；与官方版安装目录不同，互不覆盖文件。
