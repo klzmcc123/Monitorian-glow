@@ -1,4 +1,4 @@
-# 审查与验收方案 · Monitorian 界面现代化改造
+﻿# 审查与验收方案 · Monitorian 界面现代化改造
 
 适用范围：Monitorian-glow 相对上游 4.16.17（`4d86b08`）的全部改动（界面、托盘钩子、OSD、居中定位）。
 基线：`emoacht/Monitorian` 上游；参照分支：`JohnZhangzz/Monitorian-OSD`。
@@ -61,7 +61,7 @@ msbuild Source\Monitorian.sln /p:Configuration=Release /p:Platform="Any CPU"
 
 - [ ] **资源键闭合**：`StaticResource` / `DynamicResource` 引用的每个键都能在 `Generic.xaml`（暗）或 `LightTheme.xaml`（亮）解析；亮色键集覆盖暗色全部键（尤其 `App.Background.Accent.*`、`Icon.Background.*`）。
 - [ ] **模板契约**：`PART_Track`、`PART_ShadowThumb`、`PART_ShadowLeft/Right`、`PART_StartTrack/EndTrack`、`PART_SelectionRange` 全部存在且类型不变；`ShadowSlider/RangeSlider/EnhancedSlider` 的 `GetTemplateChild` 全部命中。
-- [ ] **行为与绑定**：`{Binding}`、`x:Static`、4 个 `Behavior`（含 `ItemSliderBehavior`、`MouseHorizontalWheelBehavior`、`ItemSelectorBehavior`、`FocusMenuBehavior`）数量与基线一致；唯一移除的旧 `ActualWidth` 自绑定已由固定 15×15 图标盒承接。
+- [ ] **行为与绑定**：`{Binding}`、`x:Static`、4 个 `Behavior`（含 `ItemSliderBehavior`、`MouseHorizontalWheelBehavior`、`ItemSelectorBehavior`、`FocusMenuBehavior`）数量与基线一致；唯一移除的旧 `ActualWidth` 自绑定已由 15×15 的 `Viewbox`（内含 16×16 `Canvas`，四个功能图标共用同一视框）承接。
 - [ ] **VisualState 清理**：`IconButtonStyle` 等改为 `IsMouseOver/IsPressed/IsChecked` 触发器后，不存在既无触发器又无状态机的「死状态」。
 - [ ] **输入控件可用性**：身份信息 `TextBox` 的编辑/确认/失焦、`FocusTextBox` 焦点恢复、`ListView` 键盘上下选择、`ScrollViewer` 滚轮与键盘滚动均未因模板重写失效。
 - [ ] **测量约束**：`SizeToContent="WidthAndHeight"` 下根 `Grid` 有确定宽度（354+2+24=380，无透明边距）；星号列不被压扁；`ScrollViewer` 列表区有最大高度，显示器数量多时出滚动条而非撑破屏幕。
@@ -154,7 +154,7 @@ msbuild Source\Monitorian.sln /p:Configuration=Release /p:Platform="Any CPU"
 | UI-05 | 打开 Range / Contrast 后观察 | 双端 Range 端点显示为 3×16 细线、中间选区高亮；环境光标记为细竖线且绘制在轨道之上 |
 | UI-06 | 右键托盘图标出菜单 | 菜单为同款卡片；开关为 34×18 胶囊，开/关状态可辨（位置 + 颜色），整行悬停高亮 |
 | UI-07 | 键盘操作菜单（↑↓ Enter Esc） | 焦点可见、回车切换、Esc 关闭；无焦点丢失 |
-| UI-08 | 点击显示器名称旁的图标按钮（4 个） | 悬停有背景反馈、按下有按压态、功能与基线一致（身份/信息等） |
+| UI-08 | 点击显示器名称旁的图标按钮（4 个） | 字形与 `Images/glow/preview.png` 一致：括号、H、圆角对比度框（无填充）、梯形标识；四个图标视觉大小一致；悬停有背景反馈、按下有按压态、功能与基线一致 |
 | UI-09 | 展开身份信息并编辑文本 | 文本可输入/确认，卡片高度自适应增长，不裁切、不出滚动条抖动 |
 | UI-10 | 打开滚动设置浮窗 | 4 个反转项为开关行；滚轮/键盘可操作；浮窗与主面板同款卡片、位置贴按钮 |
 | UI-11 | 接入 3 台以上显示器 | 列表出现滚动条、窗口不超出屏幕；最后一行完整可见 |
