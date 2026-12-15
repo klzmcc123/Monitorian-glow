@@ -41,7 +41,8 @@
 
     <!-- Local AppData -->
     <StandardDirectory Id="LocalAppDataFolder">
-      <Directory Id="ApplicationLocalAppDataFolder" Name="Monitorian-glow"/>
+      <!-- The app writes settings to %LOCALAPPDATA%\Monitorian (AssemblyProduct), so cleanup must target that folder. -->
+      <Directory Id="ApplicationLocalAppDataFolder" Name="$(var.Monitorian.ProjectName)"/>
     </StandardDirectory>
 
     <DirectoryRef Id="INSTALLDIR">

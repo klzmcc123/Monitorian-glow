@@ -2,6 +2,7 @@
 
 > 中文摘要：本项目是 [emoacht/Monitorian](https://github.com/emoacht/Monitorian)（MIT）的**非官方衍生版**，不是原作者发布的构建。
 > 原始 `LICENSE.txt` 原样保留（未改一字）；本次新增与修改的部分同样以 MIT 发布，版权归 klzmcc123。
+> 仓库：<https://github.com/klzmcc123/Monitorian-glow>；上游 README 原文归档于 [`docs/UPSTREAM-README.md`](docs/UPSTREAM-README.md)。
 > 托盘图标与滚轮 OSD 思路来自 [JohnZhangzz/Monitorian-OSD](https://github.com/JohnZhangzz/Monitorian-OSD)（同为 MIT，是上游的 fork）。
 > MIT 不授予商标权，"Monitorian" 名称权属原持有人；本衍生版产品名为 **Monitorian-glow**（版本 `4.16.17-glow.1`）以作区分。
 
@@ -32,6 +33,7 @@ This is an unofficial fork. It is not published, sponsored, or endorsed by emoac
 | `Microsoft.Windows.SDK.Contracts` 10.0.28000.2270 | Microsoft Software License Terms | Build-time reference only; not redistributed. |
 | .NET Framework 4.8 | Microsoft Software License Terms | Prerequisite on the target machine; not redistributed. |
 | `.ico` / `.png` files under `Images/`, `Source/Installer/Resources/` | MIT (emoacht) | Upstream assets, unmodified except the two tray icons noted above. |
+| `Images/glow/preview.png`, `Images/glow/osd.png`, `Images/glow/icons.png` | MIT (klzmcc123) | Screenshots/overview board produced for this fork; `icons.png` shows the two tray icons from Monitorian-OSD. |
 
 Fonts referenced by the UI (`Segoe UI Variable`, `Segoe Fluent Icons`, `Segoe MDL2 Assets`)
 are system fonts resolved at runtime; no font files are redistributed.

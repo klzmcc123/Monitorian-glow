@@ -2,6 +2,9 @@
 
 Commands are one of command-line options available as add-on features of Microsoft Store version.
 
+> **Monitorian-glow note:** Tray mouse-wheel brightness control is enabled by default and steps by 2%.
+> Pass `/noiconwheel` on the command line to disable it. See [README](../README.md#命令行) for details.
+
 - [Conditional Commands](#conditional-commands)
 - [Time Commands](#time-commands)
 - [Key Commands](#key-commands)
