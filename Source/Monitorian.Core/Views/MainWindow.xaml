@@ -527,17 +527,18 @@
 						<Border x:Name="border"
 								CornerRadius="7"
 								Background="Transparent">
-							<Grid Width="15" Height="15"
-								  HorizontalAlignment="Center" VerticalAlignment="Center"
-								  RenderOptions.EdgeMode="Aliased">
-								<Path x:Name="StrokeIcon"
-									  Data="{TemplateBinding StrokeIconData}" Stretch="Uniform"
-									  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"
-									  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-								<Path x:Name="FillIcon"
-									  Data="{TemplateBinding FillIconData}" Stretch="Uniform"
-									  Fill="{TemplateBinding Foreground}"/>
-							</Grid>
+							<Viewbox Width="15" Height="15"
+									 HorizontalAlignment="Center" VerticalAlignment="Center">
+								<Canvas Width="16" Height="16">
+									<Path x:Name="StrokeIcon"
+										  Data="{TemplateBinding StrokeIconData}"
+										  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.55"
+										  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+									<Path x:Name="FillIcon"
+										  Data="{TemplateBinding FillIconData}"
+										  Fill="{TemplateBinding Foreground}"/>
+								</Canvas>
+							</Viewbox>
 						</Border>
 
 						<ControlTemplate.Triggers>
@@ -562,21 +563,22 @@
 			</Setter>
 		</Style>
 
+		<!-- Icon geometry lives in a shared 16x16 view box so the four glyphs keep
+			 their relative size (no per-shape bounding-box stretching). -->
 		<Style x:Key="UnisonButtonStyle" TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource IconButtonStyle}">
-			<Setter Property="StrokeIconData" Value="M 0,3.2 L 0,0.6 10,0.6 10,3.2 M 0,6.8 L 0,9.4 10,9.4 10,6.8"/>
+			<Setter Property="StrokeIconData" Value="M 2,5.5 V 2 H 14 V 5.5 M 2,10.5 V 14 H 14 V 10.5"/>
 		</Style>
 
 		<Style x:Key="RangeButtonStyle" TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource IconButtonStyle}">
-			<Setter Property="StrokeIconData" Value="M 0,2.4 L 0,7.6 M 10,2.4 L 10,7.6 M 0,5 L 10,5"/>
+			<Setter Property="StrokeIconData" Value="M 2,4.5 V 11.5 M 14,4.5 V 11.5 M 2,8 H 14"/>
 		</Style>
 
 		<Style x:Key="ContrastButtonStyle" TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource IconButtonStyle}">
-			<Setter Property="StrokeIconData" Value="M 0,0.6 L 0,9.4 10,9.4 10,0.6 Z"/>
-			<Setter Property="FillIconData" Value="M 0,0.6 L 0,9.4 5,9.4 5,0.6 Z"/>
+			<Setter Property="StrokeIconData" Value="M 3.8,3.5 H 12.2 A 1.6,1.6 0 0 1 13.8,5.1 V 10.9 A 1.6,1.6 0 0 1 12.2,12.5 H 3.8 A 1.6,1.6 0 0 1 2.2,10.9 V 5.1 A 1.6,1.6 0 0 1 3.8,3.5 Z M 8,3.5 V 12.5 M 8,8 H 13.8"/>
 		</Style>
 
 		<Style x:Key="IdentityButtonStyle" TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource IconButtonStyle}">
-			<Setter Property="StrokeIconData" Value="M 4.4,0.6 L 5.6,0.6 M 5,3.4 L 5,9.6"/>
+			<Setter Property="StrokeIconData" Value="M 6,2 H 10 M 6,14 H 10 M 6.2,2 V 5.2 L 4,13 H 12 L 9.8,5.2 V 2"/>
 		</Style>
 
 		<!-- =================================================================

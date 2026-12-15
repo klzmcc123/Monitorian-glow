@@ -1,7 +1,7 @@
-# Monitorian-glow
+﻿# Monitorian-glow
 
 > **非官方分支 / Unofficial fork** — 基于 [emoacht/Monitorian](https://github.com/emoacht/Monitorian)（MIT，Copyright (c) 2017 emoacht）的社区改造版。
-> 与原作者的官方版本无关联、未获其背书。产品名 **Monitorian-glow**，显示版本 `4.16.17-glow.3`（MSI `ProductVersion` 为 `4.16.17.3`）。
+> 与原作者的官方版本无关联、未获其背书。产品名 **Monitorian-glow**，显示版本 `4.16.17-glow.4`（MSI `ProductVersion` 为 `4.16.17.4`）。
 > 许可与归属见 [NOTICE.md](NOTICE.md)。
 
 A modernized, community fork of Monitorian: Win11-style rounded panel, redesigned sliders, tray mouse-wheel brightness with an OSD (2% step), and a panel that is centered under the tray icon. No new dependencies, no new bitmaps, no extra resource strings.
@@ -16,6 +16,7 @@ A modernized, community fork of Monitorian: Win11-style rounded panel, redesigne
 | 滑块 | 11×40 直角 Thumb 压 3px 轨道，hover 状态从未被激活 | 4px 圆头轨道、18px 圆 Thumb（hover 放大 1.16）、Unison 22px 外环、环境光标记与 Range 端点重做 |
 | 字体 | Segoe UI | 正文 `Segoe UI Variable Text`，数值 `Segoe UI Variable Display` SemiBold + Tabular 数字，ClearType |
 | 托盘图标 | 原版 2 个 `.ico` | 换成 [Monitorian-OSD](https://github.com/JohnZhangzz/Monitorian-OSD) 的多 DPI 6 档图标（16–256） |
+| 功能图标 | 每个 `Path` 按自身包围盒 `Stretch="Uniform"` 拉满，四个图标大小不一 | 统一放进 16×16 视框（`Viewbox` + `Canvas`），同步/范围/对比度/标识四个字形与设计稿逐坐标一致 |
 | 滚轮调亮度 | 无（靠 1×1 透明遮罩窗拦截消息，会吃掉左键） | `WH_MOUSE_LL` 低级钩子，滚轮步进 **2%**，鼠标离开托盘 800ms 自动卸载钩子；默认开启，`/noiconwheel` 关闭 |
 | 亮度 OSD | 无 | 右上/托盘附近的浮窗，236px 宽 / 圆角 12 / 15px 等宽数字，1.5s 后 180ms 淡出；不抢焦点 |
 | 弹出位置 | 窗口右边缘对齐托盘图标右边缘 | 以托盘图标中心为基准水平居中，窗口不再留透明投影边距，多屏 / 异 DPI 下按比例换算 |
@@ -31,27 +32,27 @@ A modernized, community fork of Monitorian: Win11-style rounded panel, redesigne
 
 | 文件 | 说明 |
 |---|---|
-| `Monitorian-glow-4.16.17-glow.3.msi` | Windows Installer 包，999,424 字节；x86 包体 + AnyCPU 程序（64 位系统上以 64 位进程运行） |
+| `Monitorian-glow-4.16.17-glow.4.msi` | Windows Installer 包，999,424 字节；x86 包体 + AnyCPU 程序（64 位系统上以 64 位进程运行） |
 | SHA-256 | `6799ce75690072da0571cf8a07253621e27572ec0f1e4b00d8308ec838ecd403` |
 
 - **未签名**：没有代码签名证书，首次运行会有 SmartScreen 提示，需要"仍要运行"。
 - 安装位置：`%ProgramFiles%\Monitorian-glow\`，开始菜单快捷方式同名；与官方版安装目录不同，互不覆盖文件。
 - 同版本升级：`MajorUpgrade AllowSameVersionUpgrades="yes"`，`UpgradeCode` 沿用上游，可直接覆盖 4.16.17 官方 MSI 而不并存两份。
-- MSI `ProductVersion` 必须是纯数字（WiX ICE24 限制），所以是 `4.16.17.3`；`4.16.17-glow.3` 这个显示版本写在安装包的 `ARPCOMMENTS`（"应用和功能"里的备注）和 release tag 上。
+- MSI `ProductVersion` 必须是纯数字（WiX ICE24 限制），所以是 `4.16.17.4`；`4.16.17-glow.4` 这个显示版本写在安装包的 `ARPCOMMENTS`（"应用和功能"里的备注）和 release tag 上。
 
 ## 安装 / 卸载
 
 常规双击 MSI，或用命令行：
 
 ```powershell
-msiexec /i Monitorian-glow-4.16.17-glow.3.msi /qn
-msiexec /x Monitorian-glow-4.16.17-glow.3.msi /qn
+msiexec /i Monitorian-glow-4.16.17-glow.4.msi /qn
+msiexec /x Monitorian-glow-4.16.17-glow.4.msi /qn
 ```
 
 只取文件不安装（上游同样支持）：
 
 ```powershell
-msiexec /a Monitorian-glow-4.16.17-glow.3.msi targetdir=C:\some\dir /qn
+msiexec /a Monitorian-glow-4.16.17-glow.4.msi targetdir=C:\some\dir /qn
 ```
 
 - 配置仍然写在 `%LOCALAPPDATA%\Monitorian\`（沿用上游目录名，升级不丢设置）；安装包的卸载清理条目指向同一目录。
