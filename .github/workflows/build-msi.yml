@@ -29,12 +29,9 @@ jobs:
       - name: List MSI artifacts
         shell: pwsh
         run: |
-          $msi = Get-ChildItem -Recurse -Filter *.msi
+          $msi = Get-ChildItem -Path Source\Installer\bin -Recurse -Filter *.msi
           if (-not $msi) { throw 'No MSI produced' }
           $msi | ForEach-Object { '{0}  ({1} bytes)' -f $_.FullName, $_.Length }
-          $out = Join-Path $env:GITHUB_STEP_SUMMARY 'build.md'
-          "### MSI`n" | Out-File -FilePath $out -Encoding utf8
-          $msi | ForEach-Object { "- ``{0}`` — {1} bytes" -f $_.Name, $_.Length } | Out-File -FilePath $out -Append -Encoding utf8
 
       - name: Upload MSI
         uses: actions/upload-artifact@v4
