@@ -4,7 +4,7 @@
 > 原始 `LICENSE.txt` 原样保留（未改一字）；本次新增与修改的部分同样以 MIT 发布，版权归 klzmcc123。
 > 仓库：<https://github.com/klzmcc123/Monitorian-glow>；上游 README 原文归档于 [`docs/UPSTREAM-README.md`](docs/UPSTREAM-README.md)。
 > 托盘图标与滚轮 OSD 思路来自 [JohnZhangzz/Monitorian-OSD](https://github.com/JohnZhangzz/Monitorian-OSD)（同为 MIT，是上游的 fork）。
-> MIT 不授予商标权，"Monitorian" 名称权属原持有人；本衍生版产品名为 **Monitorian-glow**（版本 `4.16.17-glow.2`）以作区分。
+> MIT 不授予商标权，"Monitorian" 名称权属原持有人；本衍生版产品名为 **Monitorian-glow**（版本 `4.16.17-glow.3`）以作区分。
 
 ## Upstream
 
@@ -45,8 +45,8 @@ The MIT License does not grant trademark rights. The product name **Monitorian-g
 and the installer's `Manufacturer` field (`klzmcc123`) distinguish these builds from
 official releases.
 
-The installer's MSI `ProductVersion` is `4.16.17.2` because Windows Installer rejects
-non-numeric versions (ICE24); the `4.16.17-glow.2` label is carried in the ARP comments
+The installer's MSI `ProductVersion` is `4.16.17.3` because Windows Installer rejects
+non-numeric versions (ICE24); the `4.16.17-glow.3` label is carried in the ARP comments
 (`ARPCOMMENTS`) and in release tags.
 
 ## Building
