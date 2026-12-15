@@ -1,9 +1,10 @@
 ﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
-  <Package Name="Monitorian-glow" Manufacturer="klzmcc123" Version="4.16.17-glow.1"
+  <Package Name="Monitorian-glow" Manufacturer="klzmcc123" Version="4.16.17.1"
            Language="1033" Codepage="1252" UpgradeCode="{81A4D148-75D3-462E-938D-8C208FB48E3C}">
     <SummaryInformation Description="Installer for Monitorian-glow"/>
+    <Property Id="ARPCOMMENTS" Value="Monitorian-glow 4.16.17-glow.1 (unofficial build)"/>
 
     <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of [ProductName] is already installed."/>
 
