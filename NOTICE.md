@@ -43,6 +43,10 @@ The MIT License does not grant trademark rights. The product name **Monitorian-g
 and the installer's `Manufacturer` field (`klzmcc123`) distinguish these builds from
 official releases.
 
+The installer's MSI `ProductVersion` is `4.16.17.1` because Windows Installer rejects
+non-numeric versions (ICE24); the `4.16.17-glow.1` label is carried in the ARP comments
+(`ARPCOMMENTS`) and in release tags.
+
 ## Building
 
 Installer builds run on Windows via GitHub Actions
