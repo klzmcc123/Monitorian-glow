@@ -1,47 +1,100 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:sys="clr-namespace:System;assembly=mscorlib"
 					xmlns:controls="clr-namespace:Monitorian.Core.Views.Controls"
 					xmlns:converters="clr-namespace:Monitorian.Core.Views.Converters">
 
-	<!-- Theme (Dark theme) -->
-	<Color x:Key="App.ForegroundColor">White</Color>
-	<Color x:Key="App.ShadowColor">LightGray</Color>
-	<Color x:Key="App.LineColor">#FF808080</Color>
-	<Color x:Key="App.TargetColor">LightGray</Color>
-	<Color x:Key="App.OverlayColor">#48000000</Color>
+	<!-- =====================================================================
+		 Theme (Dark) — design tokens
+		 The Light equivalents are in Views/Themes/LightTheme.xaml and override
+		 the same keys while the light theme is active.
+		 ===================================================================== -->
 
-	<Color x:Key="App.Background.Accent.StaticColor">#FF2982CC</Color>
-	<Color x:Key="App.Background.Accent.MouseOverColor">#FF5CA4DE</Color>
-	<Color x:Key="App.Background.Accent.PressedColor">#FF5CA4DE</Color>
+	<Color x:Key="App.ForegroundColor">#F2F2F5</Color>
+	<Color x:Key="App.ShadowColor">#A8A8B4</Color>
+	<Color x:Key="App.LineColor">#1FFFFFFF</Color>
+	<Color x:Key="App.TargetColor">#8E8E9B</Color>
+	<Color x:Key="App.OverlayColor">#66000000</Color>
 
+	<Color x:Key="App.Background.Accent.StaticColor">#4CC2FF</Color>
+	<Color x:Key="App.Background.Accent.MouseOverColor">#7AD3FF</Color>
+	<Color x:Key="App.Background.Accent.PressedColor">#7AD3FF</Color>
+
+	<!-- Surfaces -->
+	<Color x:Key="App.WindowBorderColor">#1FFFFFFF</Color>
+	<Color x:Key="App.DividerColor">#14FFFFFF</Color>
+	<Color x:Key="App.Surface.HoverColor">#14FFFFFF</Color>
+	<Color x:Key="App.Surface.PressedColor">#26FFFFFF</Color>
+	<Color x:Key="App.RailColor">#3B3B45</Color>
+	<Color x:Key="App.ThumbColor">#FFFFFF</Color>
+
+	<!-- Switches -->
+	<Color x:Key="App.Switch.OffColor">#3A3A44</Color>
+	<Color x:Key="App.Switch.KnobColor">#C9C9D2</Color>
+	<Color x:Key="App.Switch.KnobOnColor">#FFFFFF</Color>
+
+	<!-- Slider secondary colors -->
+	<Color x:Key="Slider.Background.Range.StaticColor">#E8A33D</Color>
+	<Color x:Key="Slider.Background.Range.MouseOverColor">#F5B452</Color>
+	<Color x:Key="Slider.Background.Range.PressedColor">#F5B452</Color>
+	<Color x:Key="Slider.Background.Contrast.StaticColor">#A78BFA</Color>
+	<Color x:Key="Slider.Background.Contrast.MouseOverColor">#BBA6FF</Color>
+	<Color x:Key="Slider.Background.Contrast.PressedColor">#BBA6FF</Color>
+	<Color x:Key="Slider.Background.DisabledColor">#3FFFFFFF</Color>
+	<Color x:Key="Slider.Background.VacantColor">#3B3B45</Color>
+
+	<!-- Brushes -->
 	<SolidColorBrush x:Key="App.Foreground" Color="{DynamicResource App.ForegroundColor}"/>
 	<SolidColorBrush x:Key="App.Foreground.Shadow" Color="{DynamicResource App.ShadowColor}"/>
-	<SolidColorBrush x:Key="App.Foreground.Dusk" Color="#FFACACAC"/>
-	<SolidColorBrush x:Key="App.Foreground.Invalid" Color="Red"/>
-
+	<SolidColorBrush x:Key="App.Foreground.Dusk" Color="#8E8E9B"/>
+	<SolidColorBrush x:Key="App.Foreground.Invalid" Color="#FF7A7A"/>
 	<SolidColorBrush x:Key="App.Border.Outline" Color="{DynamicResource App.LineColor}"/>
-	<SolidColorBrush x:Key="App.Background.Plain" Color="#FF1F1F1F"/>
-	<SolidColorBrush x:Key="App.Background.Translucent" Color="#D3161616"/>
+	<SolidColorBrush x:Key="App.Background.Accent.Static" Color="{DynamicResource App.Background.Accent.StaticColor}"/>
+	<SolidColorBrush x:Key="App.Background.Accent.MouseOver" Color="{DynamicResource App.Background.Accent.MouseOverColor}"/>
+	<SolidColorBrush x:Key="App.Background.Accent.Pressed" Color="{DynamicResource App.Background.Accent.PressedColor}"/>
+	<SolidColorBrush x:Key="Icon.Background.MouseOver" Color="{DynamicResource Icon.Background.MouseOverColor}"/>
+	<SolidColorBrush x:Key="Icon.Background.Pressed" Color="{DynamicResource Icon.Background.PressedColor}"/>
 
-	<Color x:Key="Icon.Foreground.NormalColor">#FF808080</Color>
-	<Color x:Key="Icon.Background.MouseOverColor">#33FFFFFF</Color>
-	<Color x:Key="Icon.Background.PressedColor">#55FFFFFF</Color>
+	<SolidColorBrush x:Key="App.Background.Plain" Color="#1E1E23"/>
+	<SolidColorBrush x:Key="App.Background.Translucent" Color="#DB1E1E23"/>
+
+	<SolidColorBrush x:Key="App.Window.Border" Color="{DynamicResource App.WindowBorderColor}"/>
+	<SolidColorBrush x:Key="App.Divider" Color="{DynamicResource App.DividerColor}"/>
+	<SolidColorBrush x:Key="App.Surface.Hover" Color="{DynamicResource App.Surface.HoverColor}"/>
+	<SolidColorBrush x:Key="App.Surface.Pressed" Color="{DynamicResource App.Surface.PressedColor}"/>
+	<SolidColorBrush x:Key="App.Rail" Color="{DynamicResource App.RailColor}"/>
+	<SolidColorBrush x:Key="App.Thumb" Color="{DynamicResource App.ThumbColor}"/>
+
+	<SolidColorBrush x:Key="App.Switch.Off" Color="{DynamicResource App.Switch.OffColor}"/>
+	<SolidColorBrush x:Key="App.Switch.Knob" Color="{DynamicResource App.Switch.KnobColor}"/>
+	<SolidColorBrush x:Key="App.Switch.KnobOn" Color="{DynamicResource App.Switch.KnobOnColor}"/>
+
+	<Color x:Key="App.Accent.SoftColor">#294CC2FF</Color>
+	<SolidColorBrush x:Key="App.Accent.Soft" Color="{DynamicResource App.Accent.SoftColor}"/>
+
+	<!-- Icons -->
+	<Color x:Key="Icon.Foreground.NormalColor">#8E8E9B</Color>
+	<Color x:Key="Icon.Background.MouseOverColor">#14FFFFFF</Color>
+	<Color x:Key="Icon.Background.PressedColor">#26FFFFFF</Color>
+	<Color x:Key="Icon.Foreground.ActiveColor">#4CC2FF</Color>
 
 	<SolidColorBrush x:Key="Icon.Foreground.Normal" Color="{DynamicResource Icon.Foreground.NormalColor}"/>
+	<SolidColorBrush x:Key="Icon.Foreground.Active" Color="{DynamicResource Icon.Foreground.ActiveColor}"/>
 
-	<SolidColorBrush x:Key="Menu.Separator" Color="{DynamicResource App.LineColor}"/>
+	<SolidColorBrush x:Key="Menu.Separator" Color="{DynamicResource App.DividerColor}"/>
+	<SolidColorBrush x:Key="Menu.Item.Background.MouseOver" Color="{DynamicResource App.Surface.HoverColor}"/>
 
-	<SolidColorBrush x:Key="Menu.Item.Background.MouseOver" Color="#FF5F5F5F"/>
+	<Color x:Key="Text.Foreground.NormalColor">#F2F2F5</Color>
+	<Color x:Key="Text.Foreground.DisabledColor">#8E8E9B</Color>
+	<Color x:Key="Text.Background.NormalColor">#33FFFFFF</Color>
+	<Color x:Key="Text.Background.MouseOverColor">#40FFFFFF</Color>
+	<Color x:Key="Text.Background.PressedColor">#55FFFFFF</Color>
 
-	<Color x:Key="Text.Foreground.NormalColor">White</Color>
-	<Color x:Key="Text.Foreground.DisabledColor">#FFC8C8C8</Color>
-	<Color x:Key="Text.Background.NormalColor">#BB848484</Color>
-	<Color x:Key="Text.Background.MouseOverColor">#BB969696</Color>
-	<Color x:Key="Text.Background.PressedColor">#BBA8A8A8</Color>
+	<SolidColorBrush x:Key="ScrollBar.Thumb.Normal" Color="#40FFFFFF"/>
+	<SolidColorBrush x:Key="ScrollBar.Thumb.MouseOver" Color="#66FFFFFF"/>
+	<SolidColorBrush x:Key="ScrollBar.Thumb.Pressed" Color="#66FFFFFF"/>
 
-	<SolidColorBrush x:Key="ScrollBar.Thumb.Normal" Color="#33BCBCBC"/>
-	<SolidColorBrush x:Key="ScrollBar.Thumb.MouseOver" Color="#33EFEFEF"/>
-	<SolidColorBrush x:Key="ScrollBar.Thumb.Pressed" Color="#33EFEFEF"/>
+	<sys:Double x:Key="Item.RowHeight">32</sys:Double>
 
 	<!-- Converters -->
 	<BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverterKey"/>
@@ -51,32 +104,38 @@
 	<converters:VisibilityInverseConverter x:Key="VisibilityInverseConverterKey"/>
 	<converters:ObjectToVisibilityConverter x:Key="ObjectToVisibilityConverterKey"/>
 
-	<!-- Menu separator -->
+	<!-- =====================================================================
+		 Menu separator
+		 ===================================================================== -->
 	<Style x:Key="MenuSeparatorStyle" TargetType="{x:Type Separator}">
-		<Setter Property="Margin" Value="8,4"/>
+		<Setter Property="Margin" Value="8,5"/>
 		<Setter Property="Background" Value="{DynamicResource Menu.Separator}"/>
 		<Setter Property="SnapsToDevicePixels" Value="True"/>
 		<Setter Property="UseLayoutRounding" Value="True"/>
 		<Setter Property="controls:FrameworkElementSize.ConsistentHeight" Value="1"/>
 	</Style>
 
-	<!-- Menu item -->
+	<!-- =====================================================================
+		 Menu item (container)
+		 ===================================================================== -->
 	<Style x:Key="MenuItemStyle" TargetType="{x:Type ContentControl}">
 		<Setter Property="Focusable" Value="False"/>
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type ContentControl}">
-					<Grid x:Name="body"
-						  Background="Transparent"
-						  SnapsToDevicePixels="True" UseLayoutRounding="True">
+					<Border x:Name="body"
+							CornerRadius="7"
+							Background="Transparent"
+							SnapsToDevicePixels="True" UseLayoutRounding="True">
 						<ContentPresenter x:Name="presenter"
 										  Margin="{TemplateBinding Padding}"
 										  Content="{TemplateBinding Content}"
 										  ContentTemplate="{TemplateBinding ContentTemplate}"/>
-					</Grid>
+					</Border>
 					<ControlTemplate.Triggers>
 						<Trigger Property="IsMouseOver" Value="True">
 							<Setter Property="FocusManager.FocusedElement" TargetName="presenter" Value="{Binding ElementName=presenter, Path=Content}"/>
+							<Setter Property="Background" TargetName="body" Value="{DynamicResource Menu.Item.Background.MouseOver}"/>
 						</Trigger>
 						<Trigger Property="IsKeyboardFocusWithin" Value="True">
 							<Setter Property="Background" TargetName="body" Value="{DynamicResource Menu.Item.Background.MouseOver}"/>
@@ -87,45 +146,56 @@
 		</Setter>
 	</Style>
 
-	<!-- Check Button -->
+	<!-- =====================================================================
+		 Switch (ToggleButton used as a menu item)
+		 ===================================================================== -->
 	<Style x:Key="CheckButtonItemStyle" TargetType="{x:Type ToggleButton}">
 		<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 		<Setter Property="Background" Value="Transparent"/>
 		<Setter Property="Foreground" Value="{StaticResource App.Foreground}"/>
 		<Setter Property="FontSize" Value="13"/>
+		<Setter Property="Height" Value="{DynamicResource Item.RowHeight}"/>
 		<Setter Property="controls:FlowElement.Visibility" Value="Collapsed"/>
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type ToggleButton}">
 					<Grid Margin="{TemplateBinding Padding}"
-						  Background="{TemplateBinding Background}"
+						  Background="Transparent"
 						  SnapsToDevicePixels="True" UseLayoutRounding="True">
 						<Grid.ColumnDefinitions>
-							<ColumnDefinition Width="Auto"/>
 							<ColumnDefinition Width="*"/>
 							<ColumnDefinition Width="Auto"/>
 						</Grid.ColumnDefinitions>
-						<Grid Grid.Column="0"
-							  Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-							<Polyline x:Name="checkMark"
-									  Margin="3"
-									  Points="0,5 4,9 12,0" Stretch="Uniform"
-									  Stroke="{TemplateBinding Foreground}" StrokeThickness="1"
-									  Opacity="0"/>
-						</Grid>
-						<ContentPresenter Grid.Column="1"
-										  Margin="3" HorizontalAlignment="Left" VerticalAlignment="Center"
+
+						<ContentPresenter Grid.Column="0"
+										  Margin="2,0,10,0"
+										  HorizontalAlignment="Left" VerticalAlignment="Center"
 										  Focusable="False"/>
-						<Grid Grid.Column="2"
-							  Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-							  Visibility="{TemplateBinding controls:FlowElement.Visibility}"/>
+
+						<!-- 34 x 18 switch -->
+						<Border x:Name="track"
+								Grid.Column="1"
+								Width="34" Height="18"
+								CornerRadius="9"
+								VerticalAlignment="Center"
+								Background="{DynamicResource App.Switch.Off}"
+								SnapsToDevicePixels="True">
+							<Ellipse x:Name="knob"
+									 Width="12" Height="12"
+									 Margin="3,0,0,0"
+									 HorizontalAlignment="Left"
+									 Fill="{DynamicResource App.Switch.Knob}"/>
+						</Border>
 					</Grid>
 					<ControlTemplate.Triggers>
 						<Trigger Property="IsChecked" Value="True">
-							<Setter Property="Opacity" TargetName="checkMark" Value="1"/>
+							<Setter Property="Background" TargetName="track" Value="{DynamicResource App.Background.Accent.Static}"/>
+							<Setter Property="Margin" TargetName="knob" Value="0,0,3,0"/>
+							<Setter Property="HorizontalAlignment" TargetName="knob" Value="Right"/>
+							<Setter Property="Fill" TargetName="knob" Value="{DynamicResource App.Switch.KnobOn}"/>
 						</Trigger>
-						<Trigger Property="IsChecked" Value="{x:Null}">
-							<Setter Property="Opacity" TargetName="checkMark" Value="0"/>
+						<Trigger Property="IsEnabled" Value="False">
+							<Setter Property="Opacity" Value="0.45"/>
 						</Trigger>
 					</ControlTemplate.Triggers>
 				</ControlTemplate>
@@ -133,59 +203,59 @@
 		</Setter>
 	</Style>
 
-	<!-- Plain Button -->
-	<Style x:Key="PlainButtonItemStyle" TargetType="{x:Type ContentControl}">
+	<!-- =====================================================================
+		 Plain button item
+		 ===================================================================== -->
+	<Style x:Key="PlainButtonItemStyle" TargetType="{x:Type Button}">
 		<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 		<Setter Property="Background" Value="Transparent"/>
 		<Setter Property="Foreground" Value="{StaticResource App.Foreground}"/>
 		<Setter Property="FontSize" Value="13"/>
+		<Setter Property="Height" Value="{DynamicResource Item.RowHeight}"/>
+		<Setter Property="HorizontalContentAlignment" Value="Left"/>
 		<Setter Property="controls:FlowElement.Visibility" Value="Collapsed"/>
 		<Setter Property="Template">
 			<Setter.Value>
-				<ControlTemplate TargetType="{x:Type ContentControl}">
+				<ControlTemplate TargetType="{x:Type Button}">
 					<Grid Margin="{TemplateBinding Padding}"
-						  Background="{TemplateBinding Background}"
+						  Background="Transparent"
 						  SnapsToDevicePixels="True" UseLayoutRounding="True">
-						<Grid.ColumnDefinitions>
-							<ColumnDefinition Width="Auto"/>
-							<ColumnDefinition Width="*"/>
-							<ColumnDefinition Width="Auto"/>
-						</Grid.ColumnDefinitions>
-						<Grid Grid.Column="0"
-							  Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"/>
-						<ContentPresenter Grid.Column="1"
-										  Margin="3" HorizontalAlignment="Left" VerticalAlignment="Center"
+						<ContentPresenter Margin="2,0"
+										  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+										  VerticalAlignment="Center"
 										  Focusable="False"/>
-						<Grid Grid.Column="2"
-							  Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-							  Visibility="{TemplateBinding controls:FlowElement.Visibility}"/>
 					</Grid>
 				</ControlTemplate>
 			</Setter.Value>
 		</Setter>
 	</Style>
 
-	<!-- Close Button -->
-	<Style x:Key="CloseButtonItemStyle" TargetType="{x:Type ContentControl}">
+	<!-- =====================================================================
+		 Close button item
+		 ===================================================================== -->
+	<Style x:Key="CloseButtonItemStyle" TargetType="{x:Type Button}">
 		<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 		<Setter Property="Background" Value="Transparent"/>
 		<Setter Property="Foreground" Value="{StaticResource App.Foreground}"/>
-		<Setter Property="FontSize" Value="14"/>
+		<Setter Property="FontSize" Value="13"/>
+		<Setter Property="Height" Value="{DynamicResource Item.RowHeight}"/>
+		<Setter Property="HorizontalContentAlignment" Value="Left"/>
 		<Setter Property="Template">
 			<Setter.Value>
-				<ControlTemplate TargetType="{x:Type ContentControl}">
+				<ControlTemplate TargetType="{x:Type Button}">
 					<Grid Margin="{TemplateBinding Padding}"
-						  Background="{TemplateBinding Background}"
+						  Background="Transparent"
 						  SnapsToDevicePixels="True" UseLayoutRounding="True">
 						<Grid.ColumnDefinitions>
 							<ColumnDefinition Width="Auto"/>
 							<ColumnDefinition Width="*"/>
 						</Grid.ColumnDefinitions>
 						<Grid Grid.Column="0"
-							  Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-							<Path Margin="3"
-								  Stretch="Uniform"
-								  Stroke="{TemplateBinding Foreground}" StrokeThickness="1">
+							  Width="14" Height="14" Margin="2,0,8,0"
+							  VerticalAlignment="Center">
+							<Path Stretch="Uniform"
+								  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.4"
+								  StrokeStartLineCap="Round" StrokeEndLineCap="Round">
 								<Path.Data>
 									<GeometryGroup>
 										<LineGeometry StartPoint="0,0" EndPoint="1,1"/>
@@ -195,7 +265,8 @@
 							</Path>
 						</Grid>
 						<ContentPresenter Grid.Column="1"
-										  Margin="3" HorizontalAlignment="Left" VerticalAlignment="Center"
+										  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+										  VerticalAlignment="Center"
 										  Focusable="False"/>
 					</Grid>
 				</ControlTemplate>
@@ -203,7 +274,9 @@
 		</Setter>
 	</Style>
 
-	<!-- Multi Button -->
+	<!-- =====================================================================
+		 Multi button (menu item with an expandable sub content)
+		 ===================================================================== -->
 	<Style x:Key="MultiButtonItemStyle" TargetType="{x:Type controls:MultiToggleButton}">
 		<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 		<Setter Property="Background" Value="Transparent"/>
@@ -220,49 +293,37 @@
 							<RowDefinition Height="Auto"/>
 						</Grid.RowDefinitions>
 						<Grid Grid.Row="0"
-							  x:Name="upperGrid">
+							  x:Name="upperGrid"
+							  Height="{DynamicResource Item.RowHeight}">
 							<Grid.ColumnDefinitions>
-								<ColumnDefinition Width="Auto"/>
 								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
-							<Grid Grid.Column="0"
-								  x:Name="checkGrid"
-								  Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-								<Polyline x:Name="checkMark"
-										  Margin="3"
-										  Points="0,5 4,9 12,0" Stretch="Uniform"
-										  Stroke="{TemplateBinding Foreground}" StrokeThickness="1"
-										  Opacity="0"/>
-							</Grid>
-							<ContentPresenter Grid.Column="1"
-											  Margin="3" HorizontalAlignment="Left" VerticalAlignment="Center"
+							<ContentPresenter Grid.Column="0"
+											  Margin="2,0"
+											  HorizontalAlignment="Left" VerticalAlignment="Center"
 											  Focusable="False"/>
+							<Path x:Name="arrow"
+								  Grid.Column="1"
+								  Width="9" Height="5"
+								  VerticalAlignment="Center" Margin="0,0,3,0"
+								  Data="M 0,0 L 4.5,4.5 9,0"
+								  Stretch="Uniform"
+								  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.4"
+								  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+								  Opacity="0.7"/>
 						</Grid>
-						<!-- Upper and lower grids are divided to set the width of lower grid. -->
 						<Grid Grid.Row="1"
 							  x:Name="lowerGrid"
-							  Width="{Binding ElementName=upperGrid, Path=ActualWidth}">
-							<Grid.ColumnDefinitions>
-								<ColumnDefinition Width="Auto"/>
-								<ColumnDefinition Width="*"/>
-								<ColumnDefinition Width="Auto"/>
-							</Grid.ColumnDefinitions>
-							<Grid Grid.Column="0"
-								  Width="{Binding ElementName=checkGrid, Path=ActualHeight}"/>
-							<ContentPresenter Grid.Column="1"
-											  Content="{TemplateBinding SubContent}"
-											  Margin="3,2,3,6"
+							  Width="{Binding ElementName=upperGrid, Path=ActualWidth}"
+							  Margin="2,0,2,6">
+							<ContentPresenter Content="{TemplateBinding SubContent}"
 											  Focusable="False"/>
-							<Grid Grid.Column="2"
-								  Width="{Binding ElementName=checkGrid, Path=ActualHeight}"/>
 						</Grid>
 					</Grid>
 					<ControlTemplate.Triggers>
 						<Trigger Property="IsChecked" Value="True">
-							<Setter Property="Opacity" TargetName="checkMark" Value="1"/>
-						</Trigger>
-						<Trigger Property="IsChecked" Value="{x:Null}">
-							<Setter Property="Opacity" TargetName="checkMark" Value="0"/>
+							<Setter Property="Data" TargetName="arrow" Value="M 0,4.5 L 4.5,0 9,4.5"/>
 						</Trigger>
 					</ControlTemplate.Triggers>
 				</ControlTemplate>
@@ -270,37 +331,48 @@
 		</Setter>
 	</Style>
 
-	<!-- Plain TextElement -->
+	<!-- =====================================================================
+		 Texts
+		 ===================================================================== -->
 	<Style x:Key="PlainTextStyle" TargetType="{x:Type FrameworkElement}">
 		<Setter Property="TextElement.Foreground" Value="{StaticResource App.Foreground}"/>
 		<Setter Property="TextElement.FontSize" Value="12"/>
 	</Style>
 
-	<!-- Invalid TextElement -->
 	<Style x:Key="InvalidTextStyle" TargetType="{x:Type FrameworkElement}" BasedOn="{StaticResource PlainTextStyle}">
 		<Setter Property="TextElement.Foreground" Value="{StaticResource App.Foreground.Invalid}"/>
 	</Style>
 
-	<!-- Name TextBox -->
+	<!-- =====================================================================
+		 TextBoxes
+		 ===================================================================== -->
 	<Style x:Key="NameTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
 		<Setter Property="Foreground" Value="{StaticResource App.Foreground}"/>
 		<Setter Property="CaretBrush" Value="{StaticResource App.Foreground}"/>
-		<Setter Property="FontSize" Value="14"/>
+		<Setter Property="SelectionBrush" Value="{DynamicResource App.Background.Accent.Static}"/>
+		<Setter Property="FontSize" Value="13.5"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="Padding" Value="4,1"/>
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type TextBox}">
 					<Border x:Name="border"
-							BorderBrush="{DynamicResource App.Border.Outline}" BorderThickness="1"
-							Background="{DynamicResource App.Background.Plain}"
+							CornerRadius="6"
+							BorderBrush="Transparent" BorderThickness="1"
+							Background="Transparent"
 							SnapsToDevicePixels="True">
 						<ScrollViewer x:Name="PART_ContentHost"
+									  Margin="{TemplateBinding Padding}"
 									  VerticalScrollBarVisibility="Hidden"
 									  Focusable="False"/>
 					</Border>
 					<ControlTemplate.Triggers>
-						<Trigger Property="IsReadOnly" Value="True">
-							<Setter Property="BorderBrush" TargetName="border" Value="Transparent"/>
-							<Setter Property="Background" TargetName="border" Value="Transparent"/>
+						<Trigger Property="IsMouseOver" Value="True">
+							<Setter Property="Background" TargetName="border" Value="{DynamicResource App.Surface.Hover}"/>
+						</Trigger>
+						<Trigger Property="IsKeyboardFocused" Value="True">
+							<Setter Property="Background" TargetName="border" Value="{DynamicResource App.Surface.Hover}"/>
+							<Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource App.Border.Outline}"/>
 						</Trigger>
 					</ControlTemplate.Triggers>
 				</ControlTemplate>
@@ -308,19 +380,21 @@
 		</Setter>
 	</Style>
 
-	<!-- Identity TextBox -->
 	<Style x:Key="IdentityTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
 		<Setter Property="Foreground" Value="{StaticResource App.Foreground}"/>
 		<Setter Property="CaretBrush" Value="{StaticResource App.Foreground}"/>
-		<Setter Property="FontSize" Value="10"/>
+		<Setter Property="FontSize" Value="10.5"/>
+		<Setter Property="Padding" Value="3,1"/>
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type TextBox}">
 					<Border x:Name="border"
+							CornerRadius="4"
 							BorderBrush="{DynamicResource App.Border.Outline}" BorderThickness="1"
 							Background="{DynamicResource App.Background.Plain}"
 							SnapsToDevicePixels="True">
 						<ScrollViewer x:Name="PART_ContentHost"
+									  Margin="{TemplateBinding Padding}"
 									  VerticalScrollBarVisibility="Hidden"
 									  Focusable="False"/>
 					</Border>
@@ -335,19 +409,21 @@
 		</Setter>
 	</Style>
 
-	<!-- Plain TextBox -->
 	<Style x:Key="PlainTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
 		<Setter Property="Foreground" Value="{StaticResource App.Foreground}"/>
 		<Setter Property="CaretBrush" Value="{StaticResource App.Foreground}"/>
 		<Setter Property="FontSize" Value="12"/>
+		<Setter Property="Padding" Value="5,3"/>
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type TextBox}">
 					<Border x:Name="border"
+							CornerRadius="6"
 							BorderBrush="{DynamicResource App.Border.Outline}" BorderThickness="1"
 							Background="{DynamicResource App.Background.Plain}"
 							SnapsToDevicePixels="True">
 						<ScrollViewer x:Name="PART_ContentHost"
+									  Margin="{TemplateBinding Padding}"
 									  VerticalScrollBarVisibility="Hidden"
 									  Focusable="False"/>
 					</Border>
@@ -361,7 +437,9 @@
 		</Setter>
 	</Style>
 
-	<!-- Plain ScrollBar -->
+	<!-- =====================================================================
+		 ScrollBar
+		 ===================================================================== -->
 	<Style x:Key="ScrollBarTrackButton" TargetType="{x:Type RepeatButton}">
 		<Setter Property="OverridesDefaultStyle" Value="True"/>
 		<Setter Property="Focusable" Value="False"/>
@@ -383,17 +461,18 @@
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type Thumb}">
-					<Rectangle x:Name="rectangle"
-							   Width="{TemplateBinding Width}"
-							   Height="{TemplateBinding Height}"
-							   Fill="{StaticResource ScrollBar.Thumb.Normal}"
-							   SnapsToDevicePixels="True" UseLayoutRounding="True"/>
+					<Border x:Name="rectangle"
+							CornerRadius="3"
+							Width="{TemplateBinding Width}" Height="{TemplateBinding Height}"
+							Margin="2"
+							Background="{StaticResource ScrollBar.Thumb.Normal}"
+							SnapsToDevicePixels="True" UseLayoutRounding="True"/>
 					<ControlTemplate.Triggers>
 						<Trigger Property="IsMouseOver" Value="True">
-							<Setter TargetName="rectangle" Property="Fill" Value="{StaticResource ScrollBar.Thumb.MouseOver}"/>
+							<Setter TargetName="rectangle" Property="Background" Value="{StaticResource ScrollBar.Thumb.MouseOver}"/>
 						</Trigger>
 						<Trigger Property="IsDragging" Value="True">
-							<Setter TargetName="rectangle" Property="Fill" Value="{StaticResource ScrollBar.Thumb.Pressed}"/>
+							<Setter TargetName="rectangle" Property="Background" Value="{StaticResource ScrollBar.Thumb.Pressed}"/>
 						</Trigger>
 					</ControlTemplate.Triggers>
 				</ControlTemplate>

@@ -61,7 +61,10 @@ public abstract class WindowPainter : IDisposable
 
 	private const string TextureOption = "/texture";
 
-	private BackgroundTexture _texture = BackgroundTexture.Thick; // Default
+	// Rounded card with a soft shadow is drawn by the window itself, so the
+	// system blur behind the whole window (which would paint a square) is off
+	// unless it is explicitly requested with the /texture option.
+	private BackgroundTexture _texture = BackgroundTexture.None; // Default
 
 	private const string CornerOption = "/corner";
 

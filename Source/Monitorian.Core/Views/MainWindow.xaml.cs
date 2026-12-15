@@ -24,7 +24,8 @@ public partial class MainWindow : Window
 
 		_mover = new StickWindowMover(this, controller.NotifyIconContainer.NotifyIcon)
 		{
-			KeepsDistance = true
+			KeepsDistance = true,
+			VisualInset = new Thickness(8) // Transparent margin for drop shadow
 		};
 		_mover.ForegroundWindowChanged += OnDeactivated;
 

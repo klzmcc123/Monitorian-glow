@@ -5,11 +5,14 @@
 		xmlns:behaviors="clr-namespace:Monitorian.Core.Views.Behaviors"
 		xmlns:models="clr-namespace:Monitorian.Core.Models"
 		xmlns:properties="clr-namespace:Monitorian.Core.Properties"
-		Width="200"
+		Width="266"
 		ResizeMode="NoResize" SizeToContent="WidthAndHeight"
 		ShowInTaskbar="False" Topmost="True"
 		AllowsTransparency="True" WindowStyle="None"
-		Background="{StaticResource App.Background.Plain}">
+		Background="Transparent"
+		TextOptions.TextFormattingMode="Display"
+		TextOptions.TextRenderingMode="ClearType"
+		FontFamily="Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI">
 	<Window.InputBindings>
 		<KeyBinding Command="ApplicationCommands.Close" Key="Esc"/>
 	</Window.InputBindings>
@@ -17,151 +20,170 @@
 		<CommandBinding Command="ApplicationCommands.Close" Executed="OnDeactivated"/>
 	</Window.CommandBindings>
 
-	<StackPanel Margin="0,4">
-		<TextBlock x:Name="AppTitle"
-				   Margin="8,2"
-				   Style="{StaticResource PlainTextStyle}"
-				   Text="{Binding Source={x:Static models:ProductInfo.Title}, Mode=OneTime}"/>
+	<Grid Margin="8">
+		<!-- Drop shadow layer -->
+		<Border CornerRadius="12" Background="Black" Opacity="0.55">
+			<Border.Effect>
+				<DropShadowEffect BlurRadius="10" ShadowDepth="2" Direction="90" Opacity="1" Color="Black"/>
+			</Border.Effect>
+		</Border>
 
-		<StackPanel x:Name="HeadItems"
-					Margin="0,0,0,6">
-			<TextBlock Margin="8,0"
-					   Style="{StaticResource PlainTextStyle}">
-				<Run Text="{Binding Source={x:Static models:ProductInfo.Version}, Mode=OneTime}"/>
-				<Run Text="|"/>
-				<Run Foreground="{StaticResource App.Foreground.Shadow}"
-					 TextDecorations="Underline" Cursor="Hand"
-					 Text="{x:Static properties:Invariant.Site}">
-					<i:Interaction.Triggers>
-						<i:EventTrigger EventName="MouseDown">
-							<i:LaunchUriOrFileAction Path="{x:Static models:ProductInfo.ProjectUrl}"/>
-						</i:EventTrigger>
-					</i:Interaction.Triggers>
-				</Run>
-				<Run Text="|"/>
-				<Run Foreground="{StaticResource App.Foreground.Shadow}"
-					 TextDecorations="Underline" Cursor="Hand"
-					 Text="{x:Static properties:Invariant.License}">
-					<i:Interaction.Triggers>
-						<i:EventTrigger EventName="MouseDown">
-							<i:CallMethodAction TargetObject="{Binding}"
-												MethodName="OpenLicense"/>
-						</i:EventTrigger>
-					</i:Interaction.Triggers>
-				</Run>
-			</TextBlock>
-		</StackPanel>
+		<!-- Card -->
+		<Border x:Name="Card"
+				CornerRadius="12"
+				Background="{DynamicResource App.Background.Plain}"
+				BorderBrush="{DynamicResource App.Window.Border}"
+				BorderThickness="1"
+				SnapsToDevicePixels="True" UseLayoutRounding="True">
+			<StackPanel Width="248" Margin="8,6,8,8">
+				<TextBlock x:Name="AppTitle"
+						   Margin="10,6,10,1"
+						   FontSize="13.5" FontWeight="SemiBold"
+						   Foreground="{StaticResource App.Foreground}"
+						   Text="{Binding Source={x:Static models:ProductInfo.Title}, Mode=OneTime}"/>
 
-		<Separator Style="{StaticResource MenuSeparatorStyle}"/>
+				<StackPanel x:Name="HeadItems"
+							Margin="0,0,0,2">
+					<TextBlock Margin="10,0,10,4"
+							   FontSize="11"
+							   Foreground="{StaticResource App.Foreground.Dusk}">
+						<Run Text="{Binding Source={x:Static models:ProductInfo.Version}, Mode=OneTime}"/>
+						<Run Text="|"/>
+						<Run Foreground="{StaticResource App.Foreground.Shadow}"
+							 TextDecorations="Underline" Cursor="Hand"
+							 Text="{x:Static properties:Invariant.Site}">
+							<i:Interaction.Triggers>
+								<i:EventTrigger EventName="MouseDown">
+									<i:LaunchUriOrFileAction Path="{x:Static models:ProductInfo.ProjectUrl}"/>
+								</i:EventTrigger>
+							</i:Interaction.Triggers>
+						</Run>
+						<Run Text="|"/>
+						<Run Foreground="{StaticResource App.Foreground.Shadow}"
+							 TextDecorations="Underline" Cursor="Hand"
+							 Text="{x:Static properties:Invariant.License}">
+							<i:Interaction.Triggers>
+								<i:EventTrigger EventName="MouseDown">
+									<i:CallMethodAction TargetObject="{Binding}"
+														MethodName="OpenLicense"/>
+								</i:EventTrigger>
+							</i:Interaction.Triggers>
+						</Run>
+					</TextBlock>
+				</StackPanel>
 
-		<StackPanel x:Name="MenuItemsTop"/>
+				<Separator Style="{StaticResource MenuSeparatorStyle}"/>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.StartSignIn}"
-						  IsChecked="{Binding IsRegistered}"
-						  Visibility="{Binding CanRegister, Mode=OneTime, Converter={StaticResource BooleanToVisibilityConverterKey}}"/>
-		</ContentControl>
+				<StackPanel x:Name="MenuItemsTop"/>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.UseLargeElements}"
-						  IsChecked="{Binding Settings.UsesLargeElements}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.StartSignIn}"
+								  IsChecked="{Binding IsRegistered}"
+								  Visibility="{Binding CanRegister, Mode=OneTime, Converter={StaticResource BooleanToVisibilityConverterKey}}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}"
-						Visibility="{Binding IsAccentColorSupported, Converter={StaticResource BooleanToVisibilityConverterKey}}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.UseAccentColor}"
-						  IsChecked="{Binding Settings.UsesAccentColor}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.UseLargeElements}"
+								  IsChecked="{Binding Settings.UsesLargeElements}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.ShowAdjusted}"
-						  IsChecked="{Binding Settings.ShowsAdjusted}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}"
+								Visibility="{Binding IsAccentColorSupported, Converter={StaticResource BooleanToVisibilityConverterKey}}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.UseAccentColor}"
+								  IsChecked="{Binding Settings.UsesAccentColor}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.SortArrangement}"
-						  IsChecked="{Binding Settings.SortsArrangement}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.ShowAdjusted}"
+								  IsChecked="{Binding Settings.ShowsAdjusted}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.DeferChange}"
-						  IsChecked="{Binding Settings.DefersChange}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.SortArrangement}"
+								  IsChecked="{Binding Settings.SortsArrangement}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.DeferChange}"
+								  IsChecked="{Binding Settings.DefersChange}"/>
+				</ContentControl>
+
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
 								  Style="{StaticResource CheckButtonItemStyle}"
 								  Content="{x:Static properties:Resources.AdjustSdrContent}"
 								  IsChecked="{Binding Settings.AdjustsSdrContent}"/>
-		</ContentControl>
+				</ContentControl>
 
-		<StackPanel x:Name="MenuItemsMiddle"/>
+				<StackPanel x:Name="MenuItemsMiddle"/>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<Button Padding="8,4"
-					Style="{StaticResource PlainButtonItemStyle}"
-					Content="{x:Static properties:Resources.InvertScrollDirection}"
-					Click="InvertScrollDirection_Click"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<Button Padding="8,4"
+							Style="{StaticResource PlainButtonItemStyle}"
+							Content="{x:Static properties:Resources.InvertScrollDirection}"
+							Click="InvertScrollDirection_Click"/>
+				</ContentControl>
 
-		<Separator Style="{StaticResource MenuSeparatorStyle}"/>
+				<Separator Style="{StaticResource MenuSeparatorStyle}"/>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.EnableUnison}"
-						  IsChecked="{Binding Settings.EnablesUnison}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.EnableUnison}"
+								  IsChecked="{Binding Settings.EnablesUnison}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.EnableRange}"
-						  IsChecked="{Binding Settings.EnablesRange}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.EnableRange}"
+								  IsChecked="{Binding Settings.EnablesRange}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.EnableContrast}"
-						  IsChecked="{Binding Settings.EnablesContrast}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.EnableContrast}"
+								  IsChecked="{Binding Settings.EnablesContrast}"/>
+				</ContentControl>
 
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<ToggleButton Padding="8,4"
-						  Style="{StaticResource CheckButtonItemStyle}"
-						  Content="{x:Static properties:Resources.EnableIdentity}"
-						  IsChecked="{Binding Settings.EnablesIdentity}"/>
-		</ContentControl>
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<ToggleButton Padding="8,4"
+								  Style="{StaticResource CheckButtonItemStyle}"
+								  Content="{x:Static properties:Resources.EnableIdentity}"
+								  IsChecked="{Binding Settings.EnablesIdentity}"/>
+				</ContentControl>
 
-		<Separator Style="{StaticResource MenuSeparatorStyle}"/>
+				<Separator Style="{StaticResource MenuSeparatorStyle}"/>
 
-		<!-- Close -->
-		<ContentControl Style="{StaticResource MenuItemStyle}">
-			<Button Padding="8,4"
-					Style="{StaticResource CloseButtonItemStyle}"
-					Content="{x:Static properties:Resources.Close}">
-				<i:Interaction.Triggers>
-					<i:EventTrigger EventName="Click">
-						<i:CallMethodAction TargetObject="{Binding}"
-											MethodName="CloseApp"/>
-					</i:EventTrigger>
-				</i:Interaction.Triggers>
-			</Button>
-		</ContentControl>
-	</StackPanel>
+				<!-- Close -->
+				<ContentControl Style="{StaticResource MenuItemStyle}">
+					<Button Padding="8,4"
+							Style="{StaticResource CloseButtonItemStyle}"
+							Content="{x:Static properties:Resources.Close}">
+						<i:Interaction.Triggers>
+							<i:EventTrigger EventName="Click">
+								<i:CallMethodAction TargetObject="{Binding}"
+													MethodName="CloseApp"/>
+							</i:EventTrigger>
+						</i:Interaction.Triggers>
+					</Button>
+				</ContentControl>
+			</StackPanel>
+		</Border>
+	</Grid>
 
 	<i:Interaction.Behaviors>
 		<behaviors:FocusMenuBehavior/>

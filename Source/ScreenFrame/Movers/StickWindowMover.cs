@@ -58,6 +58,15 @@ public class StickWindowMover : BasicWindowMover
 	}
 
 	/// <summary>
+	/// Invisible margin around the visible content of the window (in DIP)
+	/// </summary>
+	/// <remarks>
+	/// When a window has a transparent margin for a drop shadow, this value makes the visible
+	/// content, instead of the window rectangle, be aligned to the taskbar or the icon.
+	/// </remarks>
+	public Thickness VisualInset { get; set; }
+
+	/// <summary>
 	/// Whether to keep distance from the taskbar or the notification overflow area
 	/// </summary>
 	/// <remarks>This is valid only on Windows 11.</remarks>
@@ -94,6 +103,7 @@ public class StickWindowMover : BasicWindowMover
 
 		var iconPlacement = IconPlacement.Unknown;
 		var iconRect = default(Rect);
+		var iconCenter = default(Point);
 		var isIconLocationReliable = false;
 		var overflowAreaRect = default(Rect);
 		var isMarginIncluded = false;
@@ -103,7 +113,7 @@ public class StickWindowMover : BasicWindowMover
 		{
 			if (NotifyIconHelper.TryGetNotifyIconRect(_notifyIcon, out iconRect))
 			{
-				var iconCenter = new Point(
+				iconCenter = new Point(
 					iconRect.X + iconRect.Width / 2D,
 					iconRect.Y + iconRect.Height / 2D);
 
@@ -127,6 +137,23 @@ public class StickWindowMover : BasicWindowMover
 
 		if (!WindowHelper.TryGetDwmWindowMargin(_window, out Thickness windowMargin))
 			windowMargin = new Thickness(0); // Fallback
+
+		if (VisualInset != default)
+		{
+			var dpi = GetDpi();
+			windowMargin = new Thickness(
+				windowMargin.Left + (VisualInset.Left * dpi.DpiScaleX),
+				windowMargin.Top + (VisualInset.Top * dpi.DpiScaleY),
+				windowMargin.Right + (VisualInset.Right * dpi.DpiScaleX),
+				windowMargin.Bottom + (VisualInset.Bottom * dpi.DpiScaleY));
+		}
+
+		// Whether the center of the obtained icon rectangle can be used as the anchor of window.
+		// On Windows 11, the icon rectangle obtained while the icon is in the taskbar may
+		// indicate an incorrect location, in which case it must not be used. An icon in the
+		// overflow area is not centered because the overflow area or its panel would be
+		// covered by window.
+		var isIconCenterReliable = (iconPlacement == IconPlacement.InTaskbar) && isIconLocationReliable;
 
 		var isLeftToRight = CultureInfoAddition.IsLeftToRight;
 
@@ -154,13 +181,22 @@ public class StickWindowMover : BasicWindowMover
 		{
 			case TaskbarAlignment.Top:
 			case TaskbarAlignment.Bottom:
-				x = (iconPlacement, isIconLocationReliable) switch
+				if (isIconCenterReliable)
 				{
-					(IconPlacement.InTaskbar, true) => isLeftToRight ? iconRect.Right : iconRect.Left,
-					(IconPlacement.InOverflowArea, _) => isLeftToRight ? (overflowAreaRect.Left - distance.X) : (overflowAreaRect.Right + distance.X),
-					_ => isLeftToRight ? (taskbarRect.Right - distance.X) : (taskbarRect.Left + distance.X), // Fallback
-				};
-				x -= isLeftToRight ? (windowWidth - windowMargin.Right) : windowMargin.Left;
+					// Center the visible area of window on the center of the icon so that the icon
+					// locates at the middle of the bottom (or top) edge of window.
+					x = iconCenter.X - ((windowWidth - windowMargin.Left - windowMargin.Right) / 2D) - windowMargin.Left;
+				}
+				else
+				{
+					// Fallback: align to the end of the overflow area or the taskbar.
+					x = (iconPlacement, isIconLocationReliable) switch
+					{
+						(IconPlacement.InOverflowArea, _) => isLeftToRight ? (overflowAreaRect.Left - distance.X) : (overflowAreaRect.Right + distance.X),
+						_ => isLeftToRight ? (taskbarRect.Right - distance.X) : (taskbarRect.Left + distance.X),
+					};
+					x -= isLeftToRight ? (windowWidth - windowMargin.Right) : windowMargin.Left;
+				}
 
 				switch (taskbarAlignment)
 				{
@@ -194,13 +230,16 @@ public class StickWindowMover : BasicWindowMover
 						break;
 				}
 
-				y = iconPlacement switch
+				if (isIconCenterReliable)
 				{
-					IconPlacement.InTaskbar => iconRect.Bottom,
-					IconPlacement.InOverflowArea => overflowAreaRect.Top - distance.Y,
-					_ => taskbarRect.Bottom - distance.Y, // Fallback
-				};
-				y -= (windowHeight - windowMargin.Bottom);
+					// Center the visible area of window on the center of the icon in the same way.
+					y = iconCenter.Y - ((windowHeight - windowMargin.Top - windowMargin.Bottom) / 2D) - windowMargin.Top;
+				}
+				else
+				{
+					y = (iconPlacement == IconPlacement.InOverflowArea ? overflowAreaRect.Top : taskbarRect.Bottom)
+						- distance.Y - (windowHeight - windowMargin.Bottom);
+				}
 				break;
 		}
 		location = new Rect(x, y, windowWidth, windowHeight);

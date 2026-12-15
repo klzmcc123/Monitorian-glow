@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 using Monitorian.Core.Helper;
@@ -91,6 +92,8 @@ public class WindowPainter : ScreenFrame.Painter.WindowPainter
 			return false;
 
 		var isBackgroundChanged = false;
+		// The visible surface is the rounded card, not the window itself.
+		var card = window.FindName("Card") as Border;
 
 		foreach (var (key, value) in _colors)
 		{
@@ -98,13 +101,27 @@ public class WindowPainter : ScreenFrame.Painter.WindowPainter
 			{
 				case (ColorElement.MainBorder, true):
 				case (ColorElement.MenuBorder, false):
-					window.BorderBrush = value;
-					window.BorderThickness = new Thickness(1);
+					if (card is not null)
+					{
+						card.BorderBrush = value;
+					}
+					else
+					{
+						window.BorderBrush = value;
+						window.BorderThickness = new Thickness(1);
+					}
 					break;
 
 				case (ColorElement.MainBackground, true):
 				case (ColorElement.MenuBackground, false):
-					window.Background = value;
+					if (card is not null)
+					{
+						card.Background = value;
+					}
+					else
+					{
+						window.Background = value;
+					}
 					isBackgroundChanged = true;
 					break;
 			}
@@ -145,6 +162,8 @@ public class WindowPainter : ScreenFrame.Painter.WindowPainter
 				break;
 		}
 	}
+
+	public ColorTheme CurrentTheme => Theme;
 
 	public string GetIconPath()
 	{

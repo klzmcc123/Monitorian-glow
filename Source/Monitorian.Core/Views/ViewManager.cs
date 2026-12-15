@@ -6,9 +6,9 @@ namespace Monitorian.Core.Views;
 public static class ViewManager
 {
 	/// <summary>
-	/// Factor for mouse wheel
+	/// Factor for mouse wheel (percentage points per notch)
 	/// </summary>
-	public static int WheelFactor { get; set; } = 5;
+	public static int WheelFactor { get; set; } = 2;
 
 	internal static ScrollInput InvertsScrollDirection
 	{
@@ -26,14 +26,16 @@ public static class ViewManager
 	public static bool InvertsTouchpadVerticalSwipe { get; private set; }
 	public static bool InvertsTouchpadHorizontalSwipe { get; private set; }
 
-	public static IReadOnlyCollection<string> Options => (new[] { IconWheelOption })
+	public static IReadOnlyCollection<string> Options => (new[] { IconWheelOption, NoIconWheelOption })
 		.Concat(WindowPainter.Options)
 		.ToArray();
 
-	private const string IconWheelOption = "/iconwheel";
+	private const string IconWheelOption = "/iconwheel"; // Legacy switch, now the default.
+	private const string NoIconWheelOption = "/noiconwheel";
 
+	// Enabled by default; pass /noiconwheel to opt out.
 	public static bool IsIconWheelEnabled()
 	{
-		return AppKeeper.StandardArguments.Select(x => x.ToLower()).Contains(IconWheelOption);
+		return !AppKeeper.StandardArguments.Any(x => string.Equals(x, NoIconWheelOption, System.StringComparison.OrdinalIgnoreCase));
 	}
 }

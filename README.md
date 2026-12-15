@@ -1,5 +1,9 @@
 ﻿# Monitorian
 
+> **Unofficial fork — Monitorian-glow**  
+> This is a community modification of Monitorian (MIT, Copyright (c) 2017 emoacht) that modernizes the UI, adds tray-icon mouse-wheel brightness control with a Win11-style OSD, and centers the main panel under the tray icon. It is **not** affiliated with or endorsed by the original author. Product name: **Monitorian-glow** (version `4.16.17-glow.1`). See [NOTICE.md](NOTICE.md) for license and attribution details.
+
+
 Monitorian is a Windows desktop tool to adjust the brightness of multiple monitors with ease.
 
 <img src="Images/Screenshot_main.png" alt="Screenshot" width="487.5"><br>
