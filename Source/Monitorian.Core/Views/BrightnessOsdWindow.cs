@@ -6,7 +6,6 @@ using System.Windows.Documents;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Effects;
 using System.Windows.Threading;
 
 using ScreenFrame;
@@ -53,7 +52,6 @@ internal sealed class BrightnessOsdWindow : Window
 
 	// Geometry is shared with the main panel: 12px radius, 4px rail, tabular numerals.
 	private const double CardWidth = 236;
-	private const double ShadowMargin = 12;
 	private const double BarWidth = 122;
 	private const double BarHeight = 4;
 
@@ -158,16 +156,7 @@ internal sealed class BrightnessOsdWindow : Window
 			CornerRadius = new CornerRadius(12),
 			BorderThickness = new Thickness(1),
 			Padding = new Thickness(14, 12, 14, 12),
-			Margin = new Thickness(ShadowMargin),
-			Child = stack,
-			Effect = new DropShadowEffect
-			{
-				BlurRadius = 16,
-				ShadowDepth = 2,
-				Direction = 270,
-				Opacity = 0.32,
-				Color = Colors.Black
-			}
+			Child = stack
 		};
 
 		Content = _card;
@@ -341,8 +330,6 @@ internal sealed class BrightnessOsdWindow : Window
 				SystemParameters.WorkArea.Height * scaleY);
 		}
 
-		double shadowX = ShadowMargin * scaleX;
-		double shadowY = ShadowMargin * scaleY;
 		double edgeGapX = 12 * scaleX;
 		double edgeGapY = 12 * scaleY;
 
@@ -354,23 +341,23 @@ internal sealed class BrightnessOsdWindow : Window
 			// Icon anchored to the top edge (taskbar on top) -> show below, otherwise above.
 			if (iconRect.Bottom <= workRect.Top + (4 * scaleY))
 			{
-				y = workRect.Top + edgeGapY - shadowY;
+				y = workRect.Top + edgeGapY;
 			}
 			else
 			{
-				y = workRect.Bottom - winH - edgeGapY + shadowY;
+				y = workRect.Bottom - winH - edgeGapY;
 			}
 		}
 		else
 		{
-			x = workRect.Right - winW - edgeGapX + shadowX;
-			y = workRect.Bottom - winH - edgeGapY + shadowY;
+			x = workRect.Right - winW - edgeGapX;
+			y = workRect.Bottom - winH - edgeGapY;
 		}
 
-		double minX = workRect.Left + edgeGapX - shadowX;
-		double maxX = workRect.Right - winW - edgeGapX + shadowX;
-		double minY = workRect.Top + edgeGapY - shadowY;
-		double maxY = workRect.Bottom - winH - edgeGapY + shadowY;
+		double minX = workRect.Left + edgeGapX;
+		double maxX = workRect.Right - winW - edgeGapX;
+		double minY = workRect.Top + edgeGapY;
+		double maxY = workRect.Bottom - winH - edgeGapY;
 
 		if (maxX >= minX) x = Math.Max(minX, Math.Min(maxX, x));
 		if (maxY >= minY) y = Math.Max(minY, Math.Min(maxY, y));

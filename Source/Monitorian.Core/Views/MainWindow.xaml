@@ -7,7 +7,7 @@
 		xmlns:behaviors="clr-namespace:Monitorian.Core.Views.Behaviors"
 		xmlns:controls="clr-namespace:Monitorian.Core.Views.Controls"
 		xmlns:properties="clr-namespace:Monitorian.Core.Properties"
-		Width="396" Height="220"
+		Width="380" Height="220"
 		ResizeMode="NoResize" SizeToContent="WidthAndHeight"
 		ShowInTaskbar="False"
 		AllowsTransparency="True" WindowStyle="None"
@@ -604,17 +604,7 @@
 		</Style>
 	</Window.Resources>
 
-	<Grid x:Name="Root" Margin="8">
-		<!-- Drop shadow layer -->
-		<Border x:Name="Shadow"
-				CornerRadius="12"
-				Background="Black"
-				Opacity="0.55">
-			<Border.Effect>
-				<DropShadowEffect BlurRadius="10" ShadowDepth="2" Direction="90" Opacity="1" Color="Black"/>
-			</Border.Effect>
-		</Border>
-
+	<Grid x:Name="Root">
 		<!-- Card -->
 		<Border x:Name="Card"
 				CornerRadius="12"

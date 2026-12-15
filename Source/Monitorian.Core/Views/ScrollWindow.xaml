@@ -10,14 +10,7 @@
 		TextOptions.TextFormattingMode="Display"
 		TextOptions.TextRenderingMode="ClearType"
 		FontFamily="Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI">
-	<Grid Margin="8">
-		<!-- Drop shadow layer -->
-		<Border CornerRadius="12" Background="Black" Opacity="0.55">
-			<Border.Effect>
-				<DropShadowEffect BlurRadius="10" ShadowDepth="2" Direction="90" Opacity="1" Color="Black"/>
-			</Border.Effect>
-		</Border>
-
+	<Grid>
 		<!-- Card -->
 		<Border x:Name="Card"
 				CornerRadius="12"

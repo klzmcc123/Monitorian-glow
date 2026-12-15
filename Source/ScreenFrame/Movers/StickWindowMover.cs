@@ -58,15 +58,6 @@ public class StickWindowMover : BasicWindowMover
 	}
 
 	/// <summary>
-	/// Invisible margin around the visible content of the window (in DIP)
-	/// </summary>
-	/// <remarks>
-	/// When a window has a transparent margin for a drop shadow, this value makes the visible
-	/// content, instead of the window rectangle, be aligned to the taskbar or the icon.
-	/// </remarks>
-	public Thickness VisualInset { get; set; }
-
-	/// <summary>
 	/// Whether to keep distance from the taskbar or the notification overflow area
 	/// </summary>
 	/// <remarks>This is valid only on Windows 11.</remarks>
@@ -137,16 +128,6 @@ public class StickWindowMover : BasicWindowMover
 
 		if (!WindowHelper.TryGetDwmWindowMargin(_window, out Thickness windowMargin))
 			windowMargin = new Thickness(0); // Fallback
-
-		if (VisualInset != default)
-		{
-			var dpi = GetDpi();
-			windowMargin = new Thickness(
-				windowMargin.Left + (VisualInset.Left * dpi.DpiScaleX),
-				windowMargin.Top + (VisualInset.Top * dpi.DpiScaleY),
-				windowMargin.Right + (VisualInset.Right * dpi.DpiScaleX),
-				windowMargin.Bottom + (VisualInset.Bottom * dpi.DpiScaleY));
-		}
 
 		// Whether the center of the obtained icon rectangle can be used as the anchor of window.
 		// On Windows 11, the icon rectangle obtained while the icon is in the taskbar may

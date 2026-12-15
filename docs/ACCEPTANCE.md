@@ -21,10 +21,10 @@
 | 4 | `Views/MenuWindow.xaml`、`Views/ScrollWindow.xaml` | 卡片化重写 | 中 | 命名元素仍被 code-behind 引用、宽度约束 |
 | 5 | `Views/BrightnessOsdWindow.cs` | 新增（387 行，纯代码建窗） | **高** | Win32 样式位、生命周期、线程、DPI/多屏定位 |
 | 6 | `ScreenFrame/NotifyIconContainer.cs` | 移除遮罩窗，改 `WH_MOUSE_LL` 钩子 | **高** | 委托保活、钩子卸载、重入、托盘交互回归 |
-| 7 | `ScreenFrame/Movers/StickWindowMover.cs` | 居中定位 + `VisualInset` | 中 | 公式符号、RTL、DPI 缩放、回退分支 |
+| 7 | `ScreenFrame/Movers/StickWindowMover.cs` | 居中定位（按图标中心） | 中 | 公式符号、RTL、DPI 缩放、回退分支 |
 | 8 | `Views/WindowPainter.cs`、`ScreenFrame/Painter/WindowPainter.cs` | 参数作用到 `Card`；默认纹理改 `None` | 中 | `FindName` 回退、`/texture Thick` 行为、主题事件 |
 | 9 | `Views/ViewManager.cs`、`AppController.cs` | 步进 2%、开关默认值、OSD 接线 | 中 | 参数大小写、反转逻辑、资源释放 |
-| 10 | `Views/MainWindow.xaml.cs`、`Monitorian.Core.csproj` | 传 `VisualInset`、增加编译项 | 低 | 构造顺序、编译项路径 |
+| 10 | `Views/MainWindow.xaml.cs`、`Monitorian.Core.csproj` | 增加编译项 | 低 | 构造顺序、编译项路径 |
 | 11 | `Resources/Icons/*.ico` | 二进制替换 | 低 | 文件名/路径一致、多尺寸帧、与代码零耦合 |
 
 **明确不在本次范围**：`ViewModels`、`Models`（DDC/CI、配置、显示器发现）、`StartupAgency`、`Installer`（WiX 未改，走体积复核而非功能复核）。
@@ -64,7 +64,7 @@ msbuild Source\Monitorian.sln /p:Configuration=Release /p:Platform="Any CPU"
 - [ ] **行为与绑定**：`{Binding}`、`x:Static`、4 个 `Behavior`（含 `ItemSliderBehavior`、`MouseHorizontalWheelBehavior`、`ItemSelectorBehavior`、`FocusMenuBehavior`）数量与基线一致；唯一移除的旧 `ActualWidth` 自绑定已由固定 15×15 图标盒承接。
 - [ ] **VisualState 清理**：`IconButtonStyle` 等改为 `IsMouseOver/IsPressed/IsChecked` 触发器后，不存在既无触发器又无状态机的「死状态」。
 - [ ] **输入控件可用性**：身份信息 `TextBox` 的编辑/确认/失焦、`FocusTextBox` 焦点恢复、`ListView` 键盘上下选择、`ScrollViewer` 滚轮与键盘滚动均未因模板重写失效。
-- [ ] **测量约束**：`SizeToContent="WidthAndHeight"` 下根 `Grid` 有确定宽度（354+2+24=380，含 8px 投影边距共 396）；星号列不被压扁；`ScrollViewer` 列表区有最大高度，显示器数量多时出滚动条而非撑破屏幕。
+- [ ] **测量约束**：`SizeToContent="WidthAndHeight"` 下根 `Grid` 有确定宽度（354+2+24=380，无透明边距）；星号列不被压扁；`ScrollViewer` 列表区有最大高度，显示器数量多时出滚动条而非撑破屏幕。
 - [ ] **文本健壮性**：无新增字符串资源（20 个 `.resx` 未动）；所有可见文本均有 `TextTrimming` 或足够宽度；长显示器名（40 字符）不溢出、不换行破版。
 - [ ] **主题热切换**：亮/暗切换只走 `DynamicResource`；不存在把颜色写死成 `StaticResource` 或字面量导致切主题后残留的节点。
 - [ ] **样式作用域**：`Generic.xaml` 中修改的隐式样式不影响 `ContextMenu` / `ToolTip` / `ScrollBar` 以外的系统控件；`MenuWindow/ScrollWindow` 的命名元素（`Card`、`AppTitle`、`ItemsControl` 等）在 code-behind 中均有声明。
@@ -105,12 +105,12 @@ msbuild Source\Monitorian.sln /p:Configuration=Release /p:Platform="Any CPU"
 
 ### 3.5 主面板居中定位（文件 7、10）
 
-- [ ] 居中公式符号正确：`x = iconCenter.X − 可见宽/2 − margin.Left`；可见宽 = `windowWidth − margin.Left − margin.Right`；`VisualInset` 已按 `DpiScaleX/Y` 缩放后与 DWM 边距相加。
+- [ ] 居中公式符号正确：`x = iconCenter.X − 可见宽/2 − margin.Left`；可见宽 = `windowWidth − margin.Left − margin.Right`（窗口无透明投影边距，边距只来自 DWM）。
 - [ ] RTL 布局下回退分支仍用 `isLeftToRight` 分支；居中分支与方向无关（居中天然对称）。
 - [ ] 回退分支（取不到图标矩形 / 图标在溢出浮层）与基线一致，不被居中逻辑污染。
 - [ ] `TryConfirmLocation` 夹回显示器逻辑未被绕过；夹回后不出现窗口半截在屏外。
 - [ ] 顶部/底部任务栏 → 水平居中；左侧/右侧任务栏 → 垂直居中；`PivotAlignment` 语义未破坏 `SwitchWindowMover` 的子类行为。
-- [ ] `MainWindow` 构造顺序：`VisualInset` 在首次 Show 之前已赋值；8px 与 XAML 中 `Root` 的 `Margin="8"` 严格对应（两处改一处即错位）。
+- [ ] 三个窗口的根 `Grid` 均无 `Margin`（曾为 `Margin="8"` 的投影留白），窗口边缘只由 1px 描边与 12px 圆角构成，无 `DropShadowEffect`。
 
 ### 3.6 工程与体积（文件 10、11）
 
@@ -147,7 +147,7 @@ msbuild Source\Monitorian.sln /p:Configuration=Release /p:Platform="Any CPU"
 
 | ID | 步骤 | 预期 |
 |---|---|---|
-| UI-01 | 双击托盘图标打开主面板 | 出现圆角 12 卡片 + 1px 描边 + 下方投影；四角无直角残留、无黑边；无系统标题栏 |
+| UI-01 | 双击托盘图标打开主面板 | 出现圆角 12 卡片 + 1px 描边，**无投影/光晕**；四角无直角残留、无黑边；无系统标题栏 |
 | UI-02 | 拖动亮度滑块到 0/50/100 | 轨道 4px 圆头、填充随值变化、Thumb 为 18px 圆形；悬停时 Thumb 放大到约 1.16× 且不抖动；数值同步 |
 | UI-03 | 连续把亮度从 100 降到 99 | 数值标签宽度不变，不引发右侧元素位移（等宽数字生效） |
 | UI-04 | 打开「Unison」后拖动任一滑块 | 联动显示器同步变化；Unison 状态以外环可见区分，不遮挡滑块 |
@@ -213,7 +213,7 @@ msbuild Source\Monitorian.sln /p:Configuration=Release /p:Platform="Any CPU"
 | POS-06 | 双屏异 DPI，在副屏托盘图标上点击 | 出现在副屏、居中、无跨屏错位；150% 下仍居中 |
 | POS-07 | 点溢出浮层（`^`）里的隐藏图标 | 面板贴在溢出面板外侧，**不遮挡浮层**；该行为与基线一致 |
 | POS-08 | Win11 观察卡片下沿与任务栏间距 | 约 12px（`KeepsDistance`），不再出现 12+8=20px 的额外缝隙 |
-| POS-09 | Win10 观察卡片下沿 | 与任务栏贴齐，无 8px 缝 |
+| POS-09 | Win10 观察卡片下沿 | 与任务栏贴齐，无透明缝、无投影光晕 |
 | POS-10 | 任务栏自动隐藏，唤出后点图标 | 面板位置正确、不压住任务栏、不被任务栏盖住 |
 | POS-11 | 在显示器设置里改缩放 100%→150%（应用未重启） | 再次点击时面板仍居中、尺寸正确 |
 
@@ -239,7 +239,7 @@ msbuild Source\Monitorian.sln /p:Configuration=Release /p:Platform="Any CPU"
 | 句柄 / GDI 对象 | 打开关闭面板 200 次前后对比 | 增长 < 50 且不随次数线性上升 |
 | 主面板显示耗时 | 点图标到卡片可见（录屏逐帧） | ≤ 120 ms（与基线无明显退化） |
 | OSD 首帧耗时 | 首格滚轮到 OSD 可见 | ≤ 150 ms |
-| 阴影渲染开销 | 观察 GPU/CPU（WPF 软渲染关闭时） | 无明显掉帧；若在低端机掉帧，记录并建议 9-slice 方案 |
+| 绘制开销（无投影） | 观察 GPU/CPU（WPF 软渲染关闭时） | 面板已去掉 `DropShadowEffect`，无位图模糊开销；仍应无明显掉帧 |
 
 ---
 

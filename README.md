@@ -1,7 +1,7 @@
 # Monitorian-glow
 
 > **非官方分支 / Unofficial fork** — 基于 [emoacht/Monitorian](https://github.com/emoacht/Monitorian)（MIT，Copyright (c) 2017 emoacht）的社区改造版。
-> 与原作者的官方版本无关联、未获其背书。产品名 **Monitorian-glow**，显示版本 `4.16.17-glow.1`（MSI `ProductVersion` 为 `4.16.17.1`）。
+> 与原作者的官方版本无关联、未获其背书。产品名 **Monitorian-glow**，显示版本 `4.16.17-glow.2`（MSI `ProductVersion` 为 `4.16.17.2`）。
 > 许可与归属见 [NOTICE.md](NOTICE.md)。
 
 A modernized, community fork of Monitorian: Win11-style rounded panel, redesigned sliders, tray mouse-wheel brightness with an OSD (2% step), and a panel that is centered under the tray icon. No new dependencies, no new bitmaps, no extra resource strings.
@@ -12,13 +12,13 @@ A modernized, community fork of Monitorian: Win11-style rounded panel, redesigne
 
 | 项目 | 上游 4.16.17 | Monitorian-glow |
 |---|---|---|
-| 面板外观 | 直角深色窗口，Win10 风格 | 圆角 12px 卡片 + 投影 + 1px 描边；暗/亮两套配色各 35 个颜色与 29 个画刷，1:1 覆盖、运行时热切换 |
+| 面板外观 | 直角深色窗口，Win10 风格 | 圆角 12px 卡片 + 1px 描边，面板/菜单/滚动窗/OSD 一律去掉投影层；暗/亮两套配色各 35 个颜色与 29 个画刷，1:1 覆盖、运行时热切换 |
 | 滑块 | 11×40 直角 Thumb 压 3px 轨道，hover 状态从未被激活 | 4px 圆头轨道、18px 圆 Thumb（hover 放大 1.16）、Unison 22px 外环、环境光标记与 Range 端点重做 |
 | 字体 | Segoe UI | 正文 `Segoe UI Variable Text`，数值 `Segoe UI Variable Display` SemiBold + Tabular 数字，ClearType |
 | 托盘图标 | 原版 2 个 `.ico` | 换成 [Monitorian-OSD](https://github.com/JohnZhangzz/Monitorian-OSD) 的多 DPI 6 档图标（16–256） |
 | 滚轮调亮度 | 无（靠 1×1 透明遮罩窗拦截消息，会吃掉左键） | `WH_MOUSE_LL` 低级钩子，滚轮步进 **2%**，鼠标离开托盘 800ms 自动卸载钩子；默认开启，`/noiconwheel` 关闭 |
 | 亮度 OSD | 无 | 右上/托盘附近的浮窗，236px 宽 / 圆角 12 / 15px 等宽数字，1.5s 后 180ms 淡出；不抢焦点 |
-| 弹出位置 | 窗口右边缘对齐托盘图标右边缘 | 以托盘图标中心为基准水平居中，计入 8px 投影透明边距，多屏 / 异 DPI 下按比例换算 |
+| 弹出位置 | 窗口右边缘对齐托盘图标右边缘 | 以托盘图标中心为基准水平居中，窗口不再留透明投影边距，多屏 / 异 DPI 下按比例换算 |
 | 窗口纹理 | 整窗使用 `Thick` 亚克力（与圆角互斥） | 默认 `None`，需要时 `/texture Thick` 恢复 |
 
 ![OSD](Images/glow/osd.png)
@@ -31,27 +31,27 @@ A modernized, community fork of Monitorian: Win11-style rounded panel, redesigne
 
 | 文件 | 说明 |
 |---|---|
-| `Monitorian-glow-4.16.17-glow.1.msi` | Windows Installer 包，999,424 字节；x86 包体 + AnyCPU 程序（64 位系统上以 64 位进程运行） |
+| `Monitorian-glow-4.16.17-glow.2.msi` | Windows Installer 包，999,424 字节；x86 包体 + AnyCPU 程序（64 位系统上以 64 位进程运行） |
 | SHA-256 | `e3cea180deb730ae69667418f69294fe98034a0f94c61eaedcd57c5077f85058` |
 
 - **未签名**：没有代码签名证书，首次运行会有 SmartScreen 提示，需要"仍要运行"。
 - 安装位置：`%ProgramFiles%\Monitorian-glow\`，开始菜单快捷方式同名；与官方版安装目录不同，互不覆盖文件。
 - 同版本升级：`MajorUpgrade AllowSameVersionUpgrades="yes"`，`UpgradeCode` 沿用上游，可直接覆盖 4.16.17 官方 MSI 而不并存两份。
-- MSI `ProductVersion` 必须是纯数字（WiX ICE24 限制），所以是 `4.16.17.1`；`4.16.17-glow.1` 这个显示版本写在安装包的 `ARPCOMMENTS`（"应用和功能"里的备注）和 release tag 上。
+- MSI `ProductVersion` 必须是纯数字（WiX ICE24 限制），所以是 `4.16.17.2`；`4.16.17-glow.2` 这个显示版本写在安装包的 `ARPCOMMENTS`（"应用和功能"里的备注）和 release tag 上。
 
 ## 安装 / 卸载
 
 常规双击 MSI，或用命令行：
 
 ```powershell
-msiexec /i Monitorian-glow-4.16.17-glow.1.msi /qn
-msiexec /x Monitorian-glow-4.16.17-glow.1.msi /qn
+msiexec /i Monitorian-glow-4.16.17-glow.2.msi /qn
+msiexec /x Monitorian-glow-4.16.17-glow.2.msi /qn
 ```
 
 只取文件不安装（上游同样支持）：
 
 ```powershell
-msiexec /a Monitorian-glow-4.16.17-glow.1.msi targetdir=C:\some\dir /qn
+msiexec /a Monitorian-glow-4.16.17-glow.2.msi targetdir=C:\some\dir /qn
 ```
 
 - 配置仍然写在 `%LOCALAPPDATA%\Monitorian\`（沿用上游目录名，升级不丢设置）；安装包的卸载清理条目指向同一目录。
